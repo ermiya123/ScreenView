@@ -66,8 +66,8 @@ public final class ScreenViewPlugin extends JavaPlugin implements CommandExecuto
                 reloadConfig();
                 boolean screensLoaded = reloadScreenDefinitions();
                 refreshConfiguredCommands();
-                String message = "&aConfiguration reloaded. Found " + screenMarkups.size() + " screen(s).";
-                if (!screensLoaded) message += " &eSome screen markup could not be parsed; check the server log.";
+                final String message = "&aConfiguration reloaded. Found " + screenMarkups.size() + " screen(s)."
+                        + (screensLoaded ? "" : " &eSome screen markup could not be parsed; check the server log.");
                 if (sender instanceof Player player) {
                     player.getScheduler().run(this, playerTask -> send(player, message), null);
                 } else {
