@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+}
+
+group = 'net.screenview'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://jitpack.io' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    // ExyliaLib is a server-side dependency (plugin.yml uses `depend`); never bundle it.
+    compileOnly 'com.github.DiGround-s:ExyliaLib:1.0.0'
+}
+
+processResources {
+    filteringCharset = 'UTF-8'
+    filesMatching('plugin.yml') {
+        expand(version: project.version)
+    }
+}
+
+jar {
+    archiveBaseName = 'ScreenView'
+}
