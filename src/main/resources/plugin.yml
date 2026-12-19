@@ -1,0 +1,18 @@
+name: ScreenView
+version: '${project.version}'
+main: net.screenview.ScreenViewPlugin
+api-version: '1.21'
+folia-supported: true
+depend:
+  - ExyliaLib
+softdepend:
+  - PacketEvents
+commands:
+  screenview:
+    description: Open a configured screen or manage ScreenView.
+    usage: /screenview <screen|reload> [player]
+    aliases: [screen, screens]
+permissions:
+  screenview.admin:
+    description: Allows reloading configuration and opening screens for other players.
+    default: op
