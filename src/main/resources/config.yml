@@ -1,22 +1,25 @@
-# Define inventory screens below. Each screen needs a title and rows (1-6).
-# A screen can optionally expose its own root command, e.g. command: example-screen
-# Choose a command label that is not already used by the server or another plugin.
-# Items are optional. Item slots are zero-based: 0-8 is the top row.
-# Click actions: message:<text>, player:<command>, console:<command>, open:<screen>, close
-# Use {player} and {screen} in messages/commands.
+# Define one ExyliaLib full-screen interface per entry.
+# The key is the screen ID; command and permission are optional.
+# Markup and CSS use ExyliaLib's ScreenMarkup syntax, not chest-inventory rows/items.
 screens:
   example:
     command: example-screen
-    title: '&8Example screen'
-    rows: 3
     permission: 'screenview.open.example'
-    items:
-      welcome:
-        slot: 13
-        material: NETHER_STAR
-        name: '&bWelcome, &f{player}'
-        lore:
-          - '&7This screen is configured in config.yml.'
-          - '&eClick to receive a message.'
-        actions:
-          - 'message:&aYou opened the example screen!'
+    markup: |-
+      <screen size="400x225">
+        <panel>
+          <h1>Welcome</h1>
+          <p>This is an ExyliaLib screen defined in config.yml.</p>
+          <button action="close">Close</button>
+        </panel>
+      </screen>
+    css: |-
+      panel {
+        background: #17131f;
+        padding: 16px;
+        gap: 8px;
+      }
+      button {
+        background: #2a2240;
+        padding: 6px 12px;
+      }
