@@ -1,8 +1,9 @@
 package net.screenview;
 
+import net.exylia.lib.screen.ScreenMarkup;
+import net.exylia.lib.screen.Screens;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandMap;
@@ -10,14 +11,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryDragEvent;
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
@@ -29,14 +22,18 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
-public final class ScreenViewPlugin extends JavaPlugin implements Listener, CommandExecutor, TabCompleter {
+public final class ScreenViewPlugin extends JavaPlugin implements CommandExecutor, TabCompleter {
     private static final String PREFIX = "&8[&bScreenView&8] &r";
+
     private final Map<String, Command> configuredCommands = new HashMap<>();
     private CommandMap commandMap;
+    private Screens exyliaScreens;
+    private volatile Map<String, ScreenMarkup> screenMarkups = Map.of();
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
+
         var command = getCommand("screenview");
         if (command == null) {
             getLogger().severe("Command 'screenview' is missing from plugin.yml; disabling.");
@@ -45,9 +42,11 @@ public final class ScreenViewPlugin extends JavaPlugin implements Listener, Comm
         }
         command.setExecutor(this);
         command.setTabCompleter(this);
-        Bukkit.getPluginManager().registerEvents(this, this);
+
+        exyliaScreens = Screens.of(this);
+        reloadScreenDefinitions();
         refreshConfiguredCommands();
-        getLogger().info("Enabled with " + getScreenNames().size() + " configured screen(s).");
+        getLogger().info("Enabled with " + getScreenNames().size() + " configured ExyliaLib screen(s).");
     }
 
     @Override
@@ -65,8 +64,10 @@ public final class ScreenViewPlugin extends JavaPlugin implements Listener, Comm
             }
             Bukkit.getGlobalRegionScheduler().run(this, task -> {
                 reloadConfig();
+                boolean screensLoaded = reloadScreenDefinitions();
                 refreshConfiguredCommands();
-                String message = "&aConfiguration reloaded. Found " + getScreenNames().size() + " screen(s).";
+                String message = "&aConfiguration reloaded. Found " + screenMarkups.size() + " screen(s).";
+                if (!screensLoaded) message += " &eSome screen markup could not be parsed; check the server log.";
                 if (sender instanceof Player player) {
                     player.getScheduler().run(this, playerTask -> send(player, message), null);
                 } else {
@@ -105,8 +106,9 @@ public final class ScreenViewPlugin extends JavaPlugin implements Listener, Comm
         if (sender instanceof Player player) {
             for (String name : getScreenNames()) {
                 ConfigurationSection section = getConfig().getConfigurationSection("screens." + name);
-                String permission = section == null ? null : section.getString("permission", "screenview.open." + name);
-                if ((permission == null || permission.isBlank() || player.hasPermission(permission))
+                String permission = permissionFor(section, name);
+                if (screenMarkups.containsKey(name)
+                        && (permission == null || permission.isBlank() || player.hasPermission(permission))
                         && name.toLowerCase(Locale.ROOT).startsWith(prefix)) {
                     suggestions.add(name);
                 }
@@ -115,111 +117,30 @@ public final class ScreenViewPlugin extends JavaPlugin implements Listener, Comm
         return new ArrayList<>(suggestions);
     }
 
-    @EventHandler
-    public void onInventoryClick(InventoryClickEvent event) {
-        if (!(event.getView().getTopInventory().getHolder(false) instanceof ScreenHolder holder)) return;
-        event.setCancelled(true);
-        if (!(event.getWhoClicked() instanceof Player player)) return;
-        if (event.getClickedInventory() == null || event.getClickedInventory() != event.getView().getTopInventory()) return;
-
-        ConfigurationSection section = getConfig().getConfigurationSection("screens." + holder.screenName());
-        if (section == null) return;
-        ConfigurationSection items = section.getConfigurationSection("items");
-        if (items == null) return;
-        for (String itemKey : items.getKeys(false)) {
-            ConfigurationSection item = items.getConfigurationSection(itemKey);
-            if (item == null || item.getInt("slot", -1) != event.getSlot()) continue;
-            for (String configuredAction : item.getStringList("actions")) {
-                runAction(player, holder.screenName(), configuredAction);
-            }
-            return;
-        }
-    }
-
-    @EventHandler
-    public void onInventoryDrag(InventoryDragEvent event) {
-        if (event.getView().getTopInventory().getHolder(false) instanceof ScreenHolder) {
-            event.setCancelled(true);
-        }
-    }
-
     private void openScreen(Player player, String screenName) {
         ConfigurationSection section = getConfig().getConfigurationSection("screens." + screenName);
         if (section == null) {
             send(player, "&cThat screen is no longer configured.");
             return;
         }
-        String permission = section.getString("permission", "screenview.open." + screenName);
+        String permission = permissionFor(section, screenName);
         if (permission != null && !permission.isBlank() && !player.hasPermission(permission)) {
             send(player, "&cYou do not have permission to open this screen.");
             return;
         }
-        int rows = section.getInt("rows", 3);
-        if (rows < 1 || rows > 6) {
-            getLogger().warning("Screen '" + screenName + "' has invalid rows (must be 1-6).");
-            send(player, "&cThis screen is configured incorrectly.");
+        var packetEvents = Bukkit.getPluginManager().getPlugin("PacketEvents");
+        if (packetEvents == null || !packetEvents.isEnabled()) {
+            send(player, "&cExyliaLib screens need PacketEvents installed and enabled.");
             return;
         }
-        String title = color(section.getString("title", screenName)
-                .replace("{player}", player.getName()).replace("{screen}", screenName));
-        ScreenHolder holder = new ScreenHolder(screenName);
-        Inventory inventory = Bukkit.createInventory(holder, rows * 9, title);
-        holder.setInventory(inventory);
-        ConfigurationSection items = section.getConfigurationSection("items");
-        if (items != null) {
-            for (String itemKey : items.getKeys(false)) {
-                ConfigurationSection item = items.getConfigurationSection(itemKey);
-                if (item == null) continue;
-                int slot = item.getInt("slot", -1);
-                if (slot < 0 || slot >= inventory.getSize()) {
-                    getLogger().warning("Skipping item '" + itemKey + "' in screen '" + screenName + "': invalid slot.");
-                    continue;
-                }
-                Material material = Material.matchMaterial(item.getString("material", "STONE"));
-                if (material == null || material.isAir()) {
-                    getLogger().warning("Skipping item '" + itemKey + "' in screen '" + screenName + "': invalid material.");
-                    continue;
-                }
-                ItemStack stack = new ItemStack(material);
-                ItemMeta meta = stack.getItemMeta();
-                if (meta != null) {
-                    String itemName = item.getString("name");
-                    if (itemName != null) meta.setDisplayName(color(putVariables(itemName, player, screenName)));
-                    List<String> lore = item.getStringList("lore");
-                    if (!lore.isEmpty()) {
-                        meta.setLore(lore.stream().map(line -> color(putVariables(line, player, screenName))).toList());
-                    }
-                    stack.setItemMeta(meta);
-                }
-                inventory.setItem(slot, stack);
-            }
-        }
-        player.openInventory(inventory);
-    }
 
-    private void runAction(Player player, String screenName, String rawAction) {
-        int split = rawAction.indexOf(':');
-        String type = (split < 0 ? rawAction : rawAction.substring(0, split)).trim().toLowerCase(Locale.ROOT);
-        String value = split < 0 ? "" : putVariables(rawAction.substring(split + 1).trim(), player, screenName);
-        switch (type) {
-            case "close" -> player.closeInventory();
-            case "message" -> send(player, value);
-            case "player" -> {
-                if (!value.isBlank()) player.performCommand(value.startsWith("/") ? value.substring(1) : value);
-            }
-            case "console" -> {
-                if (!value.isBlank()) {
-                    String command = value.startsWith("/") ? value.substring(1) : value;
-                    // Console commands touch global server state; use Folia's global region scheduler.
-                    Bukkit.getGlobalRegionScheduler().run(this, task -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command));
-                }
-            }
-            case "open" -> {
-                String target = findScreenName(value);
-                if (target == null) send(player, "&cUnknown screen '&f" + value + "&c'.");
-                else openScreen(player, target);
-            }
-            default -> getLogger().warning("Unknown action '" + rawAction + "' in screen '" + screenName + "'.");
+        ScreenMarkup markup = screenMarkups.get(screenName);
+        if (markup == null) {
+            send(player, "&cThis screen has no valid ExyliaLib markup in config.yml.");
+            return;
+        }
+        if (exyliaScreens.open(player, markup.screen()) == null) {
+            send(player, "&cCould not open this screen. Check PacketEvents and the server log.");
         }
     }
 
@@ -228,14 +149,22 @@ public final class ScreenViewPlugin extends JavaPlugin implements Listener, Comm
         commandMap = Bukkit.getCommandMap();
 
         ConfigurationSection screens = getConfig().getConfigurationSection("screens");
-        if (screens == null) return;
+        if (screens == null) {
+            refreshPlayerCommandTrees();
+            return;
+        }
         Set<String> configuredNames = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
         for (String screenName : screens.getKeys(false)) {
             ConfigurationSection section = screens.getConfigurationSection(screenName);
             if (section == null) continue;
+
+            if (!screenMarkups.containsKey(screenName)) {
+                getLogger().warning("Skipping command for screen '" + screenName + "': no valid markup is configured.");
+                continue;
+            }
+
             String configuredName = section.getString("command");
             if (configuredName == null || configuredName.isBlank()) continue;
-
             String label = configuredName.trim();
             if (label.startsWith("/")) label = label.substring(1);
             if (!label.matches("[a-zA-Z0-9_-]+")) {
@@ -252,7 +181,7 @@ public final class ScreenViewPlugin extends JavaPlugin implements Listener, Comm
                 continue;
             }
 
-            String permission = section.getString("permission", "screenview.open." + screenName);
+            String permission = permissionFor(section, screenName);
             ConfiguredScreenCommand screenCommand = new ConfiguredScreenCommand(label, screenName);
             screenCommand.setPermission(permission == null || permission.isBlank() ? null : permission);
             if (commandMap.register(getName().toLowerCase(Locale.ROOT), screenCommand)) {
@@ -280,13 +209,70 @@ public final class ScreenViewPlugin extends JavaPlugin implements Listener, Comm
         for (Player player : Bukkit.getOnlinePlayers()) player.updateCommands();
     }
 
+    private boolean reloadScreenDefinitions() {
+        Map<String, ScreenMarkup> previous = screenMarkups;
+        Map<String, ScreenMarkup> loaded = new HashMap<>();
+        boolean allLoaded = true;
+        ConfigurationSection screens = getConfig().getConfigurationSection("screens");
+        if (screens == null) {
+            screenMarkups = Map.of();
+            return true;
+        }
+
+        for (String name : screens.getKeys(false)) {
+            ConfigurationSection section = screens.getConfigurationSection(name);
+            String markupText = section == null ? null : section.getString("markup");
+            if (markupText == null || markupText.isBlank()) {
+                getLogger().warning("Configured screen '" + name + "' has no markup.");
+                allLoaded = false;
+                if (previous.containsKey(name)) loaded.put(name, previous.get(name));
+                continue;
+            }
+            String css = section.getString("css", "");
+            try {
+                ScreenMarkup markup = ScreenMarkup.parse(name, markupText, css);
+                markup.problems().forEach(problem -> getLogger().warning(problem));
+                loaded.put(name, markup);
+            } catch (IllegalArgumentException exception) {
+                getLogger().warning("Configured screen '" + name + "' has invalid ExyliaLib markup: " + exception.getMessage());
+                allLoaded = false;
+                if (previous.containsKey(name)) loaded.put(name, previous.get(name));
+            }
+        }
+        screenMarkups = Map.copyOf(loaded);
+        return allLoaded;
+    }
+
+    private List<String> getScreenNames() {
+        ConfigurationSection screens = getConfig().getConfigurationSection("screens");
+        return screens == null ? List.of() : new ArrayList<>(screens.getKeys(false));
+    }
+
+    private String findScreenName(String supplied) {
+        for (String name : getScreenNames()) if (name.equalsIgnoreCase(supplied)) return name;
+        return null;
+    }
+
+    private String permissionFor(ConfigurationSection section, String screenName) {
+        return section == null ? "screenview.open." + screenName
+                : section.getString("permission", "screenview.open." + screenName);
+    }
+
+    private String color(String text) {
+        return ChatColor.translateAlternateColorCodes('&', text);
+    }
+
+    private void send(CommandSender sender, String text) {
+        sender.sendMessage(color(PREFIX + text));
+    }
+
     private final class ConfiguredScreenCommand extends Command {
         private final String screenName;
 
         private ConfiguredScreenCommand(String label, String screenName) {
             super(label);
             this.screenName = screenName;
-            setDescription("Open the '" + screenName + "' screen.");
+            setDescription("Open the '" + screenName + "' ExyliaLib screen.");
             setUsage("/" + label);
         }
 
@@ -303,50 +289,6 @@ public final class ScreenViewPlugin extends JavaPlugin implements Listener, Comm
         @Override
         public List<String> tabComplete(CommandSender sender, String alias, String[] args) {
             return Collections.emptyList();
-        }
-    }
-
-    private List<String> getScreenNames() {
-        ConfigurationSection screens = getConfig().getConfigurationSection("screens");
-        return screens == null ? List.of() : new ArrayList<>(screens.getKeys(false));
-    }
-
-    private String findScreenName(String supplied) {
-        for (String name : getScreenNames()) if (name.equalsIgnoreCase(supplied)) return name;
-        return null;
-    }
-
-    private String putVariables(String text, Player player, String screenName) {
-        return text.replace("{player}", player.getName()).replace("{screen}", screenName);
-    }
-
-    private String color(String text) {
-        return ChatColor.translateAlternateColorCodes('&', text);
-    }
-
-    private void send(CommandSender sender, String text) {
-        sender.sendMessage(color(PREFIX + text));
-    }
-
-    private static final class ScreenHolder implements InventoryHolder {
-        private final String screenName;
-        private Inventory inventory;
-
-        private ScreenHolder(String screenName) {
-            this.screenName = screenName;
-        }
-
-        private String screenName() {
-            return screenName;
-        }
-
-        private void setInventory(Inventory inventory) {
-            this.inventory = inventory;
-        }
-
-        @Override
-        public Inventory getInventory() {
-            return inventory;
         }
     }
 }

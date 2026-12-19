@@ -10,7 +10,7 @@
     <packaging>jar</packaging>
 
     <name>ScreenView</name>
-    <description>Configurable, Folia-compatible inventory screens.</description>
+    <description>Configurable screens powered by ExyliaLib.</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -38,7 +38,7 @@
         <dependency>
             <groupId>com.github.DiGround-s</groupId>
             <artifactId>ExyliaLib</artifactId>
-            <version>1.0.0</version>
+            <version>1.800.0</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
