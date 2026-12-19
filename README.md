@@ -23,7 +23,7 @@ On Linux/macOS, run `./mvnw package`. The wrapper downloads Maven 3.9.11 on its 
 
 ## Configure screens
 
-Screen definitions live in the `screens` section. Each entry's key is its screen ID. Its `markup` and optional `css` are ExyliaLib's markup/CSS syntax; they are parsed by the ExyliaLib screen engine. The bundled default is a two-column, six-option leaderboard menu styled from the supplied money theme. Its buttons route to `clanwars`, `money`, `bank`, `playtime`, `kills`, and `deaths`; add those screen IDs and your placeholders when ready. Until a destination is configured, its button reports that the page is not set up yet.
+Screen definitions live in the `screens` section. Each entry's key is its screen ID. Its `markup` and optional `css` are ExyliaLib's markup/CSS syntax; they are parsed by the ExyliaLib screen engine. The default config includes a two-column menu and six matching top-10 pages, all styled from the supplied money theme. Each category button opens its page, and the page's Back button returns to the main menu. The money page keeps the placeholders from `money.html`; other categories use clearly named `%SCREENVIEW_<CATEGORY>_RANK_<N>_NAME%` and `%SCREENVIEW_<CATEGORY>_RANK_<N>_VALUE%` markers for you to replace with your real placeholders.
 
 ```yaml
 screens:

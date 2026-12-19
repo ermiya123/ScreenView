@@ -1,6 +1,58 @@
 # Main ExyliaLib leaderboard menu. The six buttons route to screen IDs that you can add later:
 # clanwars, money, bank, playtime, kills, deaths.
 # Example console command: /screen leaderboard <online-player>
+screen-theme: |-
+  .leaderboard {
+      background: #252B30;
+      padding: 5px;
+      gap: 2px;
+  }
+  .header {
+      background: #303940;
+      padding: 3px;
+      gap: 2px;
+      height: 32px;
+  }
+  .subtitle { color: #55CCAA; font-size: 0.5em; text-align: center; }
+  .title { color: #FFFFFF; font-size: 0.8em; text-align: center; }
+  .description { color: #AAB5B5; font-size: 0.5em; text-align: center; }
+  .entry {
+      background: #353D43;
+      height: 11px;
+      gap: 4px;
+      padding: 1px 5px;
+  }
+  .first { background: #65582F; }
+  .second { background: #505B65; }
+  .third { background: #66503D; }
+  .head { width: 8px; height: 8px; }
+  .rank { color: #C0C9CE; font-size: 0.55em; }
+  .gold { color: #FFD700; }
+  .silver { color: #E0E0E0; }
+  .bronze { color: #E6A36B; }
+  .name { color: #FFFFFF; font-size: 0.55em; }
+  .value { color: #66E6A3; font-size: 0.55em; }
+
+  .back-row {
+      width: 390px;
+      height: 15px;
+      justify-content: center;
+      align-items: center;
+  }
+  .back {
+      background: #287A59;
+      color: #FFFFFF;
+      outline: 0.5px #55CCAA;
+      width: 90px;
+      height: 11px;
+      font-size: 0.6em;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+  }
+  .back:hover { background: #35A875; color: #FFFFFF; }
+  .close { background: #D83F48; color: #FFFFFF; font-size: 0.7em; }
+
 screens:
   leaderboard:
     command: leaderboard
@@ -110,3 +162,481 @@ screens:
         justify-content: center;
       }
       .back:hover { background: #35A875; color: #FFFFFF; }
+
+  clanwars:
+    permission: 'screenview.open.leaderboard'
+    markup: |-
+      <screen size="400x225" backdrop="transparent">
+        <panel class="leaderboard">
+          <panel class="header">
+            <text class="subtitle">SERVER LEADERBOARDS</text>
+            <h1 class="title">CLANWARS POINTS</h1>
+            <text class="description">TOP CLANWARS PLAYERS</text>
+          </panel>
+
+          <row class="entry first">
+            <text class="rank gold">#1</text>
+            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_1_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_1_NAME%</text>
+            <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_1_VALUE%</text>
+          </row>
+          <row class="entry second">
+            <text class="rank silver">#2</text>
+            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_2_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_2_NAME%</text>
+            <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_2_VALUE%</text>
+          </row>
+          <row class="entry third">
+            <text class="rank bronze">#3</text>
+            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_3_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_3_NAME%</text>
+            <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_3_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#4</text>
+            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_4_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_4_NAME%</text>
+            <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_4_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#5</text>
+            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_5_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_5_NAME%</text>
+            <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_5_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#6</text>
+            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_6_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_6_NAME%</text>
+            <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_6_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#7</text>
+            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_7_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_7_NAME%</text>
+            <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_7_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#8</text>
+            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_8_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_8_NAME%</text>
+            <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_8_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#9</text>
+            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_9_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_9_NAME%</text>
+            <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_9_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#10</text>
+            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_10_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_10_NAME%</text>
+            <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_10_VALUE%</text>
+          </row>
+
+          <row class="back-row">
+            <button class="back" action="back">← BACK</button>
+          </row>
+        </panel>
+      </screen>
+    css: |-
+      .value { color: #FFD166; }
+
+  money:
+    permission: 'screenview.open.leaderboard'
+    markup: |-
+      <screen size="400x225" backdrop="transparent">
+        <panel class="leaderboard">
+          <panel class="header">
+            <text class="subtitle">SERVER LEADERBOARDS</text>
+            <h1 class="title">MONEY LEADERBOARD</h1>
+            <text class="description">TOP 10 RICHEST PLAYERS</text>
+          </panel>
+
+          <row class="entry first">
+            <text class="rank gold">#1</text>
+            <img face="%ajlb_lb_vault_eco_balance_1_alltime_name%" class="head"/>
+            <text class="name">%ajlb_lb_vault_eco_balance_1_alltime_name%</text>
+            <text class="value">%ajlb_lb_vault_eco_balance_1_alltime_value%$</text>
+          </row>
+          <row class="entry second">
+            <text class="rank silver">#2</text>
+            <img face="%ajlb_lb_vault_eco_balance_2_alltime_name%" class="head"/>
+            <text class="name">%ajlb_lb_vault_eco_balance_2_alltime_name%</text>
+            <text class="value">%ajlb_lb_vault_eco_balance_2_alltime_value%$</text>
+          </row>
+          <row class="entry third">
+            <text class="rank bronze">#3</text>
+            <img face="%ajlb_lb_vault_eco_balance_3_alltime_name%" class="head"/>
+            <text class="name">%ajlb_lb_vault_eco_balance_3_alltime_name%</text>
+            <text class="value">%ajlb_lb_vault_eco_balance_3_alltime_value%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#4</text>
+            <img face="%ajlb_lb_vault_eco_balance_4_alltime_name%" class="head"/>
+            <text class="name">%ajlb_lb_vault_eco_balance_4_alltime_name%</text>
+            <text class="value">%ajlb_lb_vault_eco_balance_4_alltime_value%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#5</text>
+            <img face="%ajlb_lb_vault_eco_balance_5_alltime_name%" class="head"/>
+            <text class="name">%ajlb_lb_vault_eco_balance_5_alltime_name%</text>
+            <text class="value">%ajlb_lb_vault_eco_balance_5_alltime_value%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#6</text>
+            <img face="%ajlb_lb_vault_eco_balance_6_alltime_name%" class="head"/>
+            <text class="name">%ajlb_lb_vault_eco_balance_6_alltime_name%</text>
+            <text class="value">%ajlb_lb_vault_eco_balance_6_alltime_value%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#7</text>
+            <img face="%ajlb_lb_vault_eco_balance_7_alltime_name%" class="head"/>
+            <text class="name">%ajlb_lb_vault_eco_balance_7_alltime_name%</text>
+            <text class="value">%ajlb_lb_vault_eco_balance_7_alltime_value%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#8</text>
+            <img face="%ajlb_lb_vault_eco_balance_8_alltime_name%" class="head"/>
+            <text class="name">%ajlb_lb_vault_eco_balance_8_alltime_name%</text>
+            <text class="value">%ajlb_lb_vault_eco_balance_8_alltime_value%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#9</text>
+            <img face="%ajlb_lb_vault_eco_balance_9_alltime_name%" class="head"/>
+            <text class="name">%ajlb_lb_vault_eco_balance_9_alltime_name%</text>
+            <text class="value">%ajlb_lb_vault_eco_balance_9_alltime_value%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#10</text>
+            <img face="%ajlb_lb_vault_eco_balance_10_alltime_name%" class="head"/>
+            <text class="name">%ajlb_lb_vault_eco_balance_10_alltime_name%</text>
+            <text class="value">%ajlb_lb_vault_eco_balance_10_alltime_value%$</text>
+          </row>
+
+          <row class="back-row">
+            <button class="back" action="back">← BACK</button>
+          </row>
+        </panel>
+      </screen>
+
+  bank:
+    permission: 'screenview.open.leaderboard'
+    markup: |-
+      <screen size="400x225" backdrop="transparent">
+        <panel class="leaderboard">
+          <panel class="header">
+            <text class="subtitle">SERVER LEADERBOARDS</text>
+            <h1 class="title">BANK LEADERBOARD</h1>
+            <text class="description">TOP 10 BANK BALANCES</text>
+          </panel>
+
+          <row class="entry first">
+            <text class="rank gold">#1</text>
+            <img face="%SCREENVIEW_BANK_RANK_1_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_BANK_RANK_1_NAME%</text>
+            <text class="value">%SCREENVIEW_BANK_RANK_1_VALUE%$</text>
+          </row>
+          <row class="entry second">
+            <text class="rank silver">#2</text>
+            <img face="%SCREENVIEW_BANK_RANK_2_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_BANK_RANK_2_NAME%</text>
+            <text class="value">%SCREENVIEW_BANK_RANK_2_VALUE%$</text>
+          </row>
+          <row class="entry third">
+            <text class="rank bronze">#3</text>
+            <img face="%SCREENVIEW_BANK_RANK_3_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_BANK_RANK_3_NAME%</text>
+            <text class="value">%SCREENVIEW_BANK_RANK_3_VALUE%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#4</text>
+            <img face="%SCREENVIEW_BANK_RANK_4_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_BANK_RANK_4_NAME%</text>
+            <text class="value">%SCREENVIEW_BANK_RANK_4_VALUE%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#5</text>
+            <img face="%SCREENVIEW_BANK_RANK_5_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_BANK_RANK_5_NAME%</text>
+            <text class="value">%SCREENVIEW_BANK_RANK_5_VALUE%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#6</text>
+            <img face="%SCREENVIEW_BANK_RANK_6_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_BANK_RANK_6_NAME%</text>
+            <text class="value">%SCREENVIEW_BANK_RANK_6_VALUE%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#7</text>
+            <img face="%SCREENVIEW_BANK_RANK_7_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_BANK_RANK_7_NAME%</text>
+            <text class="value">%SCREENVIEW_BANK_RANK_7_VALUE%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#8</text>
+            <img face="%SCREENVIEW_BANK_RANK_8_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_BANK_RANK_8_NAME%</text>
+            <text class="value">%SCREENVIEW_BANK_RANK_8_VALUE%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#9</text>
+            <img face="%SCREENVIEW_BANK_RANK_9_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_BANK_RANK_9_NAME%</text>
+            <text class="value">%SCREENVIEW_BANK_RANK_9_VALUE%$</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#10</text>
+            <img face="%SCREENVIEW_BANK_RANK_10_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_BANK_RANK_10_NAME%</text>
+            <text class="value">%SCREENVIEW_BANK_RANK_10_VALUE%$</text>
+          </row>
+
+          <row class="back-row">
+            <button class="back" action="back">← BACK</button>
+          </row>
+        </panel>
+      </screen>
+    css: |-
+      .value { color: #FFC857; }
+
+  playtime:
+    permission: 'screenview.open.leaderboard'
+    markup: |-
+      <screen size="400x225" backdrop="transparent">
+        <panel class="leaderboard">
+          <panel class="header">
+            <text class="subtitle">SERVER LEADERBOARDS</text>
+            <h1 class="title">PLAYTIME LEADERBOARD</h1>
+            <text class="description">TOP 10 MOST ACTIVE PLAYERS</text>
+          </panel>
+
+          <row class="entry first">
+            <text class="rank gold">#1</text>
+            <img face="%SCREENVIEW_PLAYTIME_RANK_1_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_PLAYTIME_RANK_1_NAME%</text>
+            <text class="value">%SCREENVIEW_PLAYTIME_RANK_1_VALUE%</text>
+          </row>
+          <row class="entry second">
+            <text class="rank silver">#2</text>
+            <img face="%SCREENVIEW_PLAYTIME_RANK_2_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_PLAYTIME_RANK_2_NAME%</text>
+            <text class="value">%SCREENVIEW_PLAYTIME_RANK_2_VALUE%</text>
+          </row>
+          <row class="entry third">
+            <text class="rank bronze">#3</text>
+            <img face="%SCREENVIEW_PLAYTIME_RANK_3_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_PLAYTIME_RANK_3_NAME%</text>
+            <text class="value">%SCREENVIEW_PLAYTIME_RANK_3_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#4</text>
+            <img face="%SCREENVIEW_PLAYTIME_RANK_4_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_PLAYTIME_RANK_4_NAME%</text>
+            <text class="value">%SCREENVIEW_PLAYTIME_RANK_4_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#5</text>
+            <img face="%SCREENVIEW_PLAYTIME_RANK_5_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_PLAYTIME_RANK_5_NAME%</text>
+            <text class="value">%SCREENVIEW_PLAYTIME_RANK_5_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#6</text>
+            <img face="%SCREENVIEW_PLAYTIME_RANK_6_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_PLAYTIME_RANK_6_NAME%</text>
+            <text class="value">%SCREENVIEW_PLAYTIME_RANK_6_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#7</text>
+            <img face="%SCREENVIEW_PLAYTIME_RANK_7_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_PLAYTIME_RANK_7_NAME%</text>
+            <text class="value">%SCREENVIEW_PLAYTIME_RANK_7_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#8</text>
+            <img face="%SCREENVIEW_PLAYTIME_RANK_8_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_PLAYTIME_RANK_8_NAME%</text>
+            <text class="value">%SCREENVIEW_PLAYTIME_RANK_8_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#9</text>
+            <img face="%SCREENVIEW_PLAYTIME_RANK_9_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_PLAYTIME_RANK_9_NAME%</text>
+            <text class="value">%SCREENVIEW_PLAYTIME_RANK_9_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#10</text>
+            <img face="%SCREENVIEW_PLAYTIME_RANK_10_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_PLAYTIME_RANK_10_NAME%</text>
+            <text class="value">%SCREENVIEW_PLAYTIME_RANK_10_VALUE%</text>
+          </row>
+
+          <row class="back-row">
+            <button class="back" action="back">← BACK</button>
+          </row>
+        </panel>
+      </screen>
+    css: |-
+      .value { color: #55CCEE; }
+
+  kills:
+    permission: 'screenview.open.leaderboard'
+    markup: |-
+      <screen size="400x225" backdrop="transparent">
+        <panel class="leaderboard">
+          <panel class="header">
+            <text class="subtitle">SERVER LEADERBOARDS</text>
+            <h1 class="title">KILLS LEADERBOARD</h1>
+            <text class="description">TOP 10 PLAYERS BY KILLS</text>
+          </panel>
+
+          <row class="entry first">
+            <text class="rank gold">#1</text>
+            <img face="%SCREENVIEW_KILLS_RANK_1_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_KILLS_RANK_1_NAME%</text>
+            <text class="value">%SCREENVIEW_KILLS_RANK_1_VALUE%</text>
+          </row>
+          <row class="entry second">
+            <text class="rank silver">#2</text>
+            <img face="%SCREENVIEW_KILLS_RANK_2_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_KILLS_RANK_2_NAME%</text>
+            <text class="value">%SCREENVIEW_KILLS_RANK_2_VALUE%</text>
+          </row>
+          <row class="entry third">
+            <text class="rank bronze">#3</text>
+            <img face="%SCREENVIEW_KILLS_RANK_3_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_KILLS_RANK_3_NAME%</text>
+            <text class="value">%SCREENVIEW_KILLS_RANK_3_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#4</text>
+            <img face="%SCREENVIEW_KILLS_RANK_4_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_KILLS_RANK_4_NAME%</text>
+            <text class="value">%SCREENVIEW_KILLS_RANK_4_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#5</text>
+            <img face="%SCREENVIEW_KILLS_RANK_5_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_KILLS_RANK_5_NAME%</text>
+            <text class="value">%SCREENVIEW_KILLS_RANK_5_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#6</text>
+            <img face="%SCREENVIEW_KILLS_RANK_6_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_KILLS_RANK_6_NAME%</text>
+            <text class="value">%SCREENVIEW_KILLS_RANK_6_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#7</text>
+            <img face="%SCREENVIEW_KILLS_RANK_7_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_KILLS_RANK_7_NAME%</text>
+            <text class="value">%SCREENVIEW_KILLS_RANK_7_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#8</text>
+            <img face="%SCREENVIEW_KILLS_RANK_8_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_KILLS_RANK_8_NAME%</text>
+            <text class="value">%SCREENVIEW_KILLS_RANK_8_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#9</text>
+            <img face="%SCREENVIEW_KILLS_RANK_9_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_KILLS_RANK_9_NAME%</text>
+            <text class="value">%SCREENVIEW_KILLS_RANK_9_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#10</text>
+            <img face="%SCREENVIEW_KILLS_RANK_10_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_KILLS_RANK_10_NAME%</text>
+            <text class="value">%SCREENVIEW_KILLS_RANK_10_VALUE%</text>
+          </row>
+
+          <row class="back-row">
+            <button class="back" action="back">← BACK</button>
+          </row>
+        </panel>
+      </screen>
+    css: |-
+      .value { color: #FF5964; }
+
+  deaths:
+    permission: 'screenview.open.leaderboard'
+    markup: |-
+      <screen size="400x225" backdrop="transparent">
+        <panel class="leaderboard">
+          <panel class="header">
+            <text class="subtitle">SERVER LEADERBOARDS</text>
+            <h1 class="title">DEATHS LEADERBOARD</h1>
+            <text class="description">TOP 10 PLAYERS BY DEATHS</text>
+          </panel>
+
+          <row class="entry first">
+            <text class="rank gold">#1</text>
+            <img face="%SCREENVIEW_DEATHS_RANK_1_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_DEATHS_RANK_1_NAME%</text>
+            <text class="value">%SCREENVIEW_DEATHS_RANK_1_VALUE%</text>
+          </row>
+          <row class="entry second">
+            <text class="rank silver">#2</text>
+            <img face="%SCREENVIEW_DEATHS_RANK_2_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_DEATHS_RANK_2_NAME%</text>
+            <text class="value">%SCREENVIEW_DEATHS_RANK_2_VALUE%</text>
+          </row>
+          <row class="entry third">
+            <text class="rank bronze">#3</text>
+            <img face="%SCREENVIEW_DEATHS_RANK_3_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_DEATHS_RANK_3_NAME%</text>
+            <text class="value">%SCREENVIEW_DEATHS_RANK_3_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#4</text>
+            <img face="%SCREENVIEW_DEATHS_RANK_4_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_DEATHS_RANK_4_NAME%</text>
+            <text class="value">%SCREENVIEW_DEATHS_RANK_4_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#5</text>
+            <img face="%SCREENVIEW_DEATHS_RANK_5_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_DEATHS_RANK_5_NAME%</text>
+            <text class="value">%SCREENVIEW_DEATHS_RANK_5_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#6</text>
+            <img face="%SCREENVIEW_DEATHS_RANK_6_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_DEATHS_RANK_6_NAME%</text>
+            <text class="value">%SCREENVIEW_DEATHS_RANK_6_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#7</text>
+            <img face="%SCREENVIEW_DEATHS_RANK_7_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_DEATHS_RANK_7_NAME%</text>
+            <text class="value">%SCREENVIEW_DEATHS_RANK_7_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#8</text>
+            <img face="%SCREENVIEW_DEATHS_RANK_8_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_DEATHS_RANK_8_NAME%</text>
+            <text class="value">%SCREENVIEW_DEATHS_RANK_8_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#9</text>
+            <img face="%SCREENVIEW_DEATHS_RANK_9_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_DEATHS_RANK_9_NAME%</text>
+            <text class="value">%SCREENVIEW_DEATHS_RANK_9_VALUE%</text>
+          </row>
+          <row class="entry">
+            <text class="rank">#10</text>
+            <img face="%SCREENVIEW_DEATHS_RANK_10_NAME%" class="head"/>
+            <text class="name">%SCREENVIEW_DEATHS_RANK_10_NAME%</text>
+            <text class="value">%SCREENVIEW_DEATHS_RANK_10_VALUE%</text>
+          </row>
+
+          <row class="back-row">
+            <button class="back" action="back">← BACK</button>
+          </row>
+        </panel>
+      </screen>
+    css: |-
+      .value { color: #C0C9CE; }

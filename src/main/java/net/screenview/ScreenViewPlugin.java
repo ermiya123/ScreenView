@@ -265,9 +265,10 @@ public final class ScreenViewPlugin extends JavaPlugin implements CommandExecuto
                 if (previous.containsKey(name)) loaded.put(name, previous.get(name));
                 continue;
             }
+            String sharedCss = getConfig().getString("screen-theme", "");
             String css = section.getString("css", "");
             try {
-                ScreenMarkup markup = ScreenMarkup.parse(name, markupText, css);
+                ScreenMarkup markup = ScreenMarkup.parse(name, markupText, sharedCss, css);
                 bindScreenActions(markup);
                 markup.problems().forEach(problem -> getLogger().warning(problem));
                 loaded.put(name, markup);
@@ -292,7 +293,8 @@ public final class ScreenViewPlugin extends JavaPlugin implements CommandExecuto
                 send(event.viewer(), "&cLeaderboard screen '&f" + args.get(0) + "&c' has not been configured yet.");
                 return;
             }
-            openScreen(event.viewer(), target, false);
+            // Access to the parent menu is already checked; keep its access when navigating within it.
+            openScreen(event.viewer(), target, true);
         });
     }
 
