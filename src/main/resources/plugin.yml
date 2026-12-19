@@ -10,9 +10,9 @@ softdepend:
 commands:
   screenview:
     description: Open a configured screen or manage ScreenView.
-    usage: /screenview <screen|reload>
+    usage: /screenview <screen|reload> [player]
     aliases: [screen, screens]
 permissions:
   screenview.admin:
-    description: Allows reloading ScreenView configuration.
+    description: Allows reloading configuration and opening screens for other players.
     default: op

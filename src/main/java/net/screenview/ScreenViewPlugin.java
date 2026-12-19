@@ -77,71 +77,108 @@ public final class ScreenViewPlugin extends JavaPlugin implements CommandExecuto
             return true;
         }
 
-        if (args.length != 1) {
-            send(sender, "&eUsage: /" + label + " <screen|reload>");
-            return true;
-        }
-        if (!(sender instanceof Player player)) {
-            send(sender, "&cOnly players can open screens.");
+        if (args.length < 1 || args.length > 2) {
+            send(sender, "&eUsage: /" + label + " <screen|reload> [player]");
             return true;
         }
 
         String screenName = findScreenName(args[0]);
         if (screenName == null) {
-            send(player, "&cUnknown screen '&f" + args[0] + "&c'. Use tab completion to see available screens.");
+            send(sender, "&cUnknown screen '&f" + args[0] + "&c'. Use tab completion to see available screens.");
             return true;
         }
-        openScreen(player, screenName);
+        if (args.length == 1) {
+            if (!(sender instanceof Player player)) {
+                send(sender, "&eConsole usage: /" + label + " <screen> <player>");
+                return true;
+            }
+            openScreen(player, screenName, false);
+            return true;
+        }
+        if (sender instanceof Player && !sender.hasPermission("screenview.admin")) {
+            send(sender, "&cOnly console or an administrator can open a screen for another player.");
+            return true;
+        }
+        openForTarget(sender, screenName, args[1], true);
         return true;
     }
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (args.length == 2 && (sender instanceof Player && sender.hasPermission("screenview.admin")
+                || !(sender instanceof Player))) {
+            return onlinePlayerNames(args[1]);
+        }
         if (args.length != 1) return Collections.emptyList();
         String prefix = args[0].toLowerCase(Locale.ROOT);
         Set<String> suggestions = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
         if (sender.hasPermission("screenview.admin") && "reload".startsWith(prefix)) {
             suggestions.add("reload");
         }
-        if (sender instanceof Player player) {
-            for (String name : getScreenNames()) {
-                ConfigurationSection section = getConfig().getConfigurationSection("screens." + name);
-                String permission = permissionFor(section, name);
-                if (screenMarkups.containsKey(name)
-                        && (permission == null || permission.isBlank() || player.hasPermission(permission))
-                        && name.toLowerCase(Locale.ROOT).startsWith(prefix)) {
-                    suggestions.add(name);
-                }
+        for (String name : getScreenNames()) {
+            ConfigurationSection section = getConfig().getConfigurationSection("screens." + name);
+            String permission = permissionFor(section, name);
+            boolean canOpen = !(sender instanceof Player player)
+                    || permission == null || permission.isBlank() || player.hasPermission(permission);
+            if (screenMarkups.containsKey(name) && canOpen
+                    && name.toLowerCase(Locale.ROOT).startsWith(prefix)) {
+                suggestions.add(name);
             }
         }
         return new ArrayList<>(suggestions);
     }
 
-    private void openScreen(Player player, String screenName) {
+    private boolean openScreen(Player player, String screenName, boolean bypassPermission) {
         ConfigurationSection section = getConfig().getConfigurationSection("screens." + screenName);
         if (section == null) {
             send(player, "&cThat screen is no longer configured.");
-            return;
+            return false;
         }
         String permission = permissionFor(section, screenName);
-        if (permission != null && !permission.isBlank() && !player.hasPermission(permission)) {
+        if (!bypassPermission && permission != null && !permission.isBlank() && !player.hasPermission(permission)) {
             send(player, "&cYou do not have permission to open this screen.");
-            return;
+            return false;
         }
-        var packetEvents = Bukkit.getPluginManager().getPlugin("PacketEvents");
-        if (packetEvents == null || !packetEvents.isEnabled()) {
-            send(player, "&cExyliaLib screens need PacketEvents installed and enabled.");
-            return;
-        }
-
         ScreenMarkup markup = screenMarkups.get(screenName);
         if (markup == null) {
             send(player, "&cThis screen has no valid ExyliaLib markup in config.yml.");
-            return;
+            return false;
         }
         if (exyliaScreens.open(player, markup.screen()) == null) {
-            send(player, "&cCould not open this screen. Check PacketEvents and the server log.");
+            send(player, "&cCould not open this screen. Make sure PacketEvents is enabled and check the server log.");
+            return false;
         }
+        return true;
+    }
+
+    private void openForTarget(CommandSender sender, String screenName, String targetName, boolean bypassPermission) {
+        send(sender, "&7Requesting screen '&f" + screenName + "&7' for '&f" + targetName + "&7'.");
+        Bukkit.getGlobalRegionScheduler().run(this, task -> {
+            Player target = Bukkit.getPlayerExact(targetName);
+            if (target == null) {
+                sendToSender(sender, "&cPlayer '&f" + targetName + "&c' is not online.");
+                return;
+            }
+            target.getScheduler().run(this, playerTask -> openScreen(target, screenName, bypassPermission),
+                    () -> sendToSender(sender, "&cPlayer '&f" + targetName + "&c' left before the screen could open."));
+        });
+    }
+
+    private void sendToSender(CommandSender sender, String message) {
+        if (sender instanceof Player player) {
+            player.getScheduler().run(this, task -> send(player, message), null);
+        } else {
+            Bukkit.getGlobalRegionScheduler().run(this, task -> send(sender, message));
+        }
+    }
+
+    private List<String> onlinePlayerNames(String prefix) {
+        String lowerPrefix = prefix.toLowerCase(Locale.ROOT);
+        return Bukkit.getOnlinePlayers().stream()
+                .map(Player::getName)
+                .filter(name -> name.toLowerCase(Locale.ROOT).startsWith(lowerPrefix))
+                .sorted(String.CASE_INSENSITIVE_ORDER)
+                .toList();
     }
 
     private void refreshConfiguredCommands() {
@@ -278,16 +315,31 @@ public final class ScreenViewPlugin extends JavaPlugin implements CommandExecuto
 
         @Override
         public boolean execute(CommandSender sender, String label, String[] args) {
-            if (!(sender instanceof Player player)) {
-                send(sender, "&cOnly players can open screens.");
+            if (args.length == 0) {
+                if (sender instanceof Player player) {
+                    openScreen(player, screenName, false);
+                } else {
+                    send(sender, "&eConsole usage: /" + label + " <player>");
+                }
                 return true;
             }
-            openScreen(player, screenName);
+            if (args.length != 1) {
+                send(sender, "&eUsage: /" + label + " [player]");
+                return true;
+            }
+            if (sender instanceof Player && !sender.hasPermission("screenview.admin")) {
+                send(sender, "&cOnly console or an administrator can open a screen for another player.");
+                return true;
+            }
+            openForTarget(sender, screenName, args[0], true);
             return true;
         }
 
         @Override
         public List<String> tabComplete(CommandSender sender, String alias, String[] args) {
+            if (args.length == 1 && (!(sender instanceof Player) || sender.hasPermission("screenview.admin"))) {
+                return onlinePlayerNames(args[0]);
+            }
             return Collections.emptyList();
         }
     }
