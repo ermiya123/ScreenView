@@ -293,8 +293,14 @@ public final class ScreenViewPlugin extends JavaPlugin implements CommandExecuto
                 send(event.viewer(), "&cLeaderboard screen '&f" + args.get(0) + "&c' has not been configured yet.");
                 return;
             }
+            // Defer replacing the active screen until ExyliaLib finishes this click's input/render pass.
             // Access to the parent menu is already checked; keep its access when navigating within it.
-            openScreen(event.viewer(), target, true);
+            Player viewer = event.viewer();
+            viewer.getScheduler().run(this, task -> openScreen(viewer, target, true), null);
+        });
+        markup.action("back_to_leaderboard", (event, args) -> {
+            Player viewer = event.viewer();
+            viewer.getScheduler().run(this, task -> openScreen(viewer, "leaderboard", true), null);
         });
     }
 

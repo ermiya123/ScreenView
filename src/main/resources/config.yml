@@ -1,6 +1,7 @@
 # Main ExyliaLib leaderboard menu. The six buttons route to screen IDs that you can add later:
 # clanwars, money, bank, playtime, kills, deaths.
 # Example console command: /screen leaderboard <online-player>
+# Player-head images are omitted until real name placeholders are supplied, to keep opens fast.
 screen-theme: |-
   .leaderboard {
       background: #252B30;
@@ -98,7 +99,7 @@ screens:
           </row>
 
           <row class="back-row">
-            <button class="back" action="back">← BACK</button>
+            <button class="back" action="close">✕ CLOSE</button>
           </row>
         </panel>
       </screen>
@@ -176,67 +177,57 @@ screens:
 
           <row class="entry first">
             <text class="rank gold">#1</text>
-            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_1_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_1_NAME%</text>
             <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_1_VALUE%</text>
           </row>
           <row class="entry second">
             <text class="rank silver">#2</text>
-            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_2_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_2_NAME%</text>
             <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_2_VALUE%</text>
           </row>
           <row class="entry third">
             <text class="rank bronze">#3</text>
-            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_3_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_3_NAME%</text>
             <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_3_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#4</text>
-            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_4_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_4_NAME%</text>
             <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_4_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#5</text>
-            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_5_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_5_NAME%</text>
             <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_5_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#6</text>
-            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_6_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_6_NAME%</text>
             <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_6_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#7</text>
-            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_7_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_7_NAME%</text>
             <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_7_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#8</text>
-            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_8_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_8_NAME%</text>
             <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_8_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#9</text>
-            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_9_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_9_NAME%</text>
             <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_9_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#10</text>
-            <img face="%SCREENVIEW_CLANWARS_POINTS_RANK_10_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_CLANWARS_POINTS_RANK_10_NAME%</text>
             <text class="value">%SCREENVIEW_CLANWARS_POINTS_RANK_10_VALUE%</text>
           </row>
 
           <row class="back-row">
-            <button class="back" action="back">← BACK</button>
+            <button class="back" action="back_to_leaderboard">← BACK</button>
           </row>
         </panel>
       </screen>
@@ -256,67 +247,57 @@ screens:
 
           <row class="entry first">
             <text class="rank gold">#1</text>
-            <img face="%ajlb_lb_vault_eco_balance_1_alltime_name%" class="head"/>
             <text class="name">%ajlb_lb_vault_eco_balance_1_alltime_name%</text>
             <text class="value">%ajlb_lb_vault_eco_balance_1_alltime_value%$</text>
           </row>
           <row class="entry second">
             <text class="rank silver">#2</text>
-            <img face="%ajlb_lb_vault_eco_balance_2_alltime_name%" class="head"/>
             <text class="name">%ajlb_lb_vault_eco_balance_2_alltime_name%</text>
             <text class="value">%ajlb_lb_vault_eco_balance_2_alltime_value%$</text>
           </row>
           <row class="entry third">
             <text class="rank bronze">#3</text>
-            <img face="%ajlb_lb_vault_eco_balance_3_alltime_name%" class="head"/>
             <text class="name">%ajlb_lb_vault_eco_balance_3_alltime_name%</text>
             <text class="value">%ajlb_lb_vault_eco_balance_3_alltime_value%$</text>
           </row>
           <row class="entry">
             <text class="rank">#4</text>
-            <img face="%ajlb_lb_vault_eco_balance_4_alltime_name%" class="head"/>
             <text class="name">%ajlb_lb_vault_eco_balance_4_alltime_name%</text>
             <text class="value">%ajlb_lb_vault_eco_balance_4_alltime_value%$</text>
           </row>
           <row class="entry">
             <text class="rank">#5</text>
-            <img face="%ajlb_lb_vault_eco_balance_5_alltime_name%" class="head"/>
             <text class="name">%ajlb_lb_vault_eco_balance_5_alltime_name%</text>
             <text class="value">%ajlb_lb_vault_eco_balance_5_alltime_value%$</text>
           </row>
           <row class="entry">
             <text class="rank">#6</text>
-            <img face="%ajlb_lb_vault_eco_balance_6_alltime_name%" class="head"/>
             <text class="name">%ajlb_lb_vault_eco_balance_6_alltime_name%</text>
             <text class="value">%ajlb_lb_vault_eco_balance_6_alltime_value%$</text>
           </row>
           <row class="entry">
             <text class="rank">#7</text>
-            <img face="%ajlb_lb_vault_eco_balance_7_alltime_name%" class="head"/>
             <text class="name">%ajlb_lb_vault_eco_balance_7_alltime_name%</text>
             <text class="value">%ajlb_lb_vault_eco_balance_7_alltime_value%$</text>
           </row>
           <row class="entry">
             <text class="rank">#8</text>
-            <img face="%ajlb_lb_vault_eco_balance_8_alltime_name%" class="head"/>
             <text class="name">%ajlb_lb_vault_eco_balance_8_alltime_name%</text>
             <text class="value">%ajlb_lb_vault_eco_balance_8_alltime_value%$</text>
           </row>
           <row class="entry">
             <text class="rank">#9</text>
-            <img face="%ajlb_lb_vault_eco_balance_9_alltime_name%" class="head"/>
             <text class="name">%ajlb_lb_vault_eco_balance_9_alltime_name%</text>
             <text class="value">%ajlb_lb_vault_eco_balance_9_alltime_value%$</text>
           </row>
           <row class="entry">
             <text class="rank">#10</text>
-            <img face="%ajlb_lb_vault_eco_balance_10_alltime_name%" class="head"/>
             <text class="name">%ajlb_lb_vault_eco_balance_10_alltime_name%</text>
             <text class="value">%ajlb_lb_vault_eco_balance_10_alltime_value%$</text>
           </row>
 
           <row class="back-row">
-            <button class="back" action="back">← BACK</button>
+            <button class="back" action="back_to_leaderboard">← BACK</button>
           </row>
         </panel>
       </screen>
@@ -334,67 +315,57 @@ screens:
 
           <row class="entry first">
             <text class="rank gold">#1</text>
-            <img face="%SCREENVIEW_BANK_RANK_1_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_BANK_RANK_1_NAME%</text>
             <text class="value">%SCREENVIEW_BANK_RANK_1_VALUE%$</text>
           </row>
           <row class="entry second">
             <text class="rank silver">#2</text>
-            <img face="%SCREENVIEW_BANK_RANK_2_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_BANK_RANK_2_NAME%</text>
             <text class="value">%SCREENVIEW_BANK_RANK_2_VALUE%$</text>
           </row>
           <row class="entry third">
             <text class="rank bronze">#3</text>
-            <img face="%SCREENVIEW_BANK_RANK_3_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_BANK_RANK_3_NAME%</text>
             <text class="value">%SCREENVIEW_BANK_RANK_3_VALUE%$</text>
           </row>
           <row class="entry">
             <text class="rank">#4</text>
-            <img face="%SCREENVIEW_BANK_RANK_4_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_BANK_RANK_4_NAME%</text>
             <text class="value">%SCREENVIEW_BANK_RANK_4_VALUE%$</text>
           </row>
           <row class="entry">
             <text class="rank">#5</text>
-            <img face="%SCREENVIEW_BANK_RANK_5_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_BANK_RANK_5_NAME%</text>
             <text class="value">%SCREENVIEW_BANK_RANK_5_VALUE%$</text>
           </row>
           <row class="entry">
             <text class="rank">#6</text>
-            <img face="%SCREENVIEW_BANK_RANK_6_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_BANK_RANK_6_NAME%</text>
             <text class="value">%SCREENVIEW_BANK_RANK_6_VALUE%$</text>
           </row>
           <row class="entry">
             <text class="rank">#7</text>
-            <img face="%SCREENVIEW_BANK_RANK_7_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_BANK_RANK_7_NAME%</text>
             <text class="value">%SCREENVIEW_BANK_RANK_7_VALUE%$</text>
           </row>
           <row class="entry">
             <text class="rank">#8</text>
-            <img face="%SCREENVIEW_BANK_RANK_8_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_BANK_RANK_8_NAME%</text>
             <text class="value">%SCREENVIEW_BANK_RANK_8_VALUE%$</text>
           </row>
           <row class="entry">
             <text class="rank">#9</text>
-            <img face="%SCREENVIEW_BANK_RANK_9_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_BANK_RANK_9_NAME%</text>
             <text class="value">%SCREENVIEW_BANK_RANK_9_VALUE%$</text>
           </row>
           <row class="entry">
             <text class="rank">#10</text>
-            <img face="%SCREENVIEW_BANK_RANK_10_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_BANK_RANK_10_NAME%</text>
             <text class="value">%SCREENVIEW_BANK_RANK_10_VALUE%$</text>
           </row>
 
           <row class="back-row">
-            <button class="back" action="back">← BACK</button>
+            <button class="back" action="back_to_leaderboard">← BACK</button>
           </row>
         </panel>
       </screen>
@@ -414,67 +385,57 @@ screens:
 
           <row class="entry first">
             <text class="rank gold">#1</text>
-            <img face="%SCREENVIEW_PLAYTIME_RANK_1_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_PLAYTIME_RANK_1_NAME%</text>
             <text class="value">%SCREENVIEW_PLAYTIME_RANK_1_VALUE%</text>
           </row>
           <row class="entry second">
             <text class="rank silver">#2</text>
-            <img face="%SCREENVIEW_PLAYTIME_RANK_2_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_PLAYTIME_RANK_2_NAME%</text>
             <text class="value">%SCREENVIEW_PLAYTIME_RANK_2_VALUE%</text>
           </row>
           <row class="entry third">
             <text class="rank bronze">#3</text>
-            <img face="%SCREENVIEW_PLAYTIME_RANK_3_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_PLAYTIME_RANK_3_NAME%</text>
             <text class="value">%SCREENVIEW_PLAYTIME_RANK_3_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#4</text>
-            <img face="%SCREENVIEW_PLAYTIME_RANK_4_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_PLAYTIME_RANK_4_NAME%</text>
             <text class="value">%SCREENVIEW_PLAYTIME_RANK_4_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#5</text>
-            <img face="%SCREENVIEW_PLAYTIME_RANK_5_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_PLAYTIME_RANK_5_NAME%</text>
             <text class="value">%SCREENVIEW_PLAYTIME_RANK_5_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#6</text>
-            <img face="%SCREENVIEW_PLAYTIME_RANK_6_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_PLAYTIME_RANK_6_NAME%</text>
             <text class="value">%SCREENVIEW_PLAYTIME_RANK_6_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#7</text>
-            <img face="%SCREENVIEW_PLAYTIME_RANK_7_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_PLAYTIME_RANK_7_NAME%</text>
             <text class="value">%SCREENVIEW_PLAYTIME_RANK_7_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#8</text>
-            <img face="%SCREENVIEW_PLAYTIME_RANK_8_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_PLAYTIME_RANK_8_NAME%</text>
             <text class="value">%SCREENVIEW_PLAYTIME_RANK_8_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#9</text>
-            <img face="%SCREENVIEW_PLAYTIME_RANK_9_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_PLAYTIME_RANK_9_NAME%</text>
             <text class="value">%SCREENVIEW_PLAYTIME_RANK_9_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#10</text>
-            <img face="%SCREENVIEW_PLAYTIME_RANK_10_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_PLAYTIME_RANK_10_NAME%</text>
             <text class="value">%SCREENVIEW_PLAYTIME_RANK_10_VALUE%</text>
           </row>
 
           <row class="back-row">
-            <button class="back" action="back">← BACK</button>
+            <button class="back" action="back_to_leaderboard">← BACK</button>
           </row>
         </panel>
       </screen>
@@ -494,67 +455,57 @@ screens:
 
           <row class="entry first">
             <text class="rank gold">#1</text>
-            <img face="%SCREENVIEW_KILLS_RANK_1_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_KILLS_RANK_1_NAME%</text>
             <text class="value">%SCREENVIEW_KILLS_RANK_1_VALUE%</text>
           </row>
           <row class="entry second">
             <text class="rank silver">#2</text>
-            <img face="%SCREENVIEW_KILLS_RANK_2_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_KILLS_RANK_2_NAME%</text>
             <text class="value">%SCREENVIEW_KILLS_RANK_2_VALUE%</text>
           </row>
           <row class="entry third">
             <text class="rank bronze">#3</text>
-            <img face="%SCREENVIEW_KILLS_RANK_3_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_KILLS_RANK_3_NAME%</text>
             <text class="value">%SCREENVIEW_KILLS_RANK_3_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#4</text>
-            <img face="%SCREENVIEW_KILLS_RANK_4_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_KILLS_RANK_4_NAME%</text>
             <text class="value">%SCREENVIEW_KILLS_RANK_4_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#5</text>
-            <img face="%SCREENVIEW_KILLS_RANK_5_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_KILLS_RANK_5_NAME%</text>
             <text class="value">%SCREENVIEW_KILLS_RANK_5_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#6</text>
-            <img face="%SCREENVIEW_KILLS_RANK_6_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_KILLS_RANK_6_NAME%</text>
             <text class="value">%SCREENVIEW_KILLS_RANK_6_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#7</text>
-            <img face="%SCREENVIEW_KILLS_RANK_7_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_KILLS_RANK_7_NAME%</text>
             <text class="value">%SCREENVIEW_KILLS_RANK_7_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#8</text>
-            <img face="%SCREENVIEW_KILLS_RANK_8_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_KILLS_RANK_8_NAME%</text>
             <text class="value">%SCREENVIEW_KILLS_RANK_8_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#9</text>
-            <img face="%SCREENVIEW_KILLS_RANK_9_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_KILLS_RANK_9_NAME%</text>
             <text class="value">%SCREENVIEW_KILLS_RANK_9_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#10</text>
-            <img face="%SCREENVIEW_KILLS_RANK_10_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_KILLS_RANK_10_NAME%</text>
             <text class="value">%SCREENVIEW_KILLS_RANK_10_VALUE%</text>
           </row>
 
           <row class="back-row">
-            <button class="back" action="back">← BACK</button>
+            <button class="back" action="back_to_leaderboard">← BACK</button>
           </row>
         </panel>
       </screen>
@@ -574,67 +525,57 @@ screens:
 
           <row class="entry first">
             <text class="rank gold">#1</text>
-            <img face="%SCREENVIEW_DEATHS_RANK_1_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_DEATHS_RANK_1_NAME%</text>
             <text class="value">%SCREENVIEW_DEATHS_RANK_1_VALUE%</text>
           </row>
           <row class="entry second">
             <text class="rank silver">#2</text>
-            <img face="%SCREENVIEW_DEATHS_RANK_2_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_DEATHS_RANK_2_NAME%</text>
             <text class="value">%SCREENVIEW_DEATHS_RANK_2_VALUE%</text>
           </row>
           <row class="entry third">
             <text class="rank bronze">#3</text>
-            <img face="%SCREENVIEW_DEATHS_RANK_3_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_DEATHS_RANK_3_NAME%</text>
             <text class="value">%SCREENVIEW_DEATHS_RANK_3_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#4</text>
-            <img face="%SCREENVIEW_DEATHS_RANK_4_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_DEATHS_RANK_4_NAME%</text>
             <text class="value">%SCREENVIEW_DEATHS_RANK_4_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#5</text>
-            <img face="%SCREENVIEW_DEATHS_RANK_5_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_DEATHS_RANK_5_NAME%</text>
             <text class="value">%SCREENVIEW_DEATHS_RANK_5_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#6</text>
-            <img face="%SCREENVIEW_DEATHS_RANK_6_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_DEATHS_RANK_6_NAME%</text>
             <text class="value">%SCREENVIEW_DEATHS_RANK_6_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#7</text>
-            <img face="%SCREENVIEW_DEATHS_RANK_7_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_DEATHS_RANK_7_NAME%</text>
             <text class="value">%SCREENVIEW_DEATHS_RANK_7_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#8</text>
-            <img face="%SCREENVIEW_DEATHS_RANK_8_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_DEATHS_RANK_8_NAME%</text>
             <text class="value">%SCREENVIEW_DEATHS_RANK_8_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#9</text>
-            <img face="%SCREENVIEW_DEATHS_RANK_9_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_DEATHS_RANK_9_NAME%</text>
             <text class="value">%SCREENVIEW_DEATHS_RANK_9_VALUE%</text>
           </row>
           <row class="entry">
             <text class="rank">#10</text>
-            <img face="%SCREENVIEW_DEATHS_RANK_10_NAME%" class="head"/>
             <text class="name">%SCREENVIEW_DEATHS_RANK_10_NAME%</text>
             <text class="value">%SCREENVIEW_DEATHS_RANK_10_VALUE%</text>
           </row>
 
           <row class="back-row">
-            <button class="back" action="back">← BACK</button>
+            <button class="back" action="back_to_leaderboard">← BACK</button>
           </row>
         </panel>
       </screen>
