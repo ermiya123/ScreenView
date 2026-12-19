@@ -1,26 +1,112 @@
-# Define one ExyliaLib full-screen interface per entry.
-# The key is the screen ID; command and permission are optional.
-# Console can open a screen for an online player with: /screen <id> <player-name>
-# Markup and CSS use ExyliaLib's ScreenMarkup syntax, not chest-inventory rows/items.
+# Main ExyliaLib leaderboard menu. The six buttons route to screen IDs that you can add later:
+# clanwars, money, bank, playtime, kills, deaths.
+# Example console command: /screen leaderboard <online-player>
 screens:
-  example:
-    command: example-screen
-    permission: 'screenview.open.example'
+  leaderboard:
+    command: leaderboard
+    permission: 'screenview.open.leaderboard'
     markup: |-
-      <screen size="400x225">
-        <panel>
-          <h1>Welcome</h1>
-          <p>This is an ExyliaLib screen defined in config.yml.</p>
-          <button action="close">Close</button>
+      <screen size="400x225" backdrop="transparent">
+        <panel class="leaderboard menu">
+          <panel class="header">
+            <text class="subtitle">SERVER LEADERBOARDS</text>
+            <h1 class="title">CHOOSE A CATEGORY</h1>
+            <text class="description">SELECT A BOARD TO VIEW THE TOP PLAYERS</text>
+          </panel>
+
+          <row class="choice-row">
+            <button class="choice clanwars" action="open_screen clanwars">
+              <icon class="icon">diamond_sword</icon>
+              <text class="choice-label clanwars-label">ClanWars Points</text>
+            </button>
+            <button class="choice money" action="open_screen money">
+              <icon class="icon">emerald</icon>
+              <text class="choice-label money-label">Money</text>
+            </button>
+          </row>
+          <row class="choice-row">
+            <button class="choice bank" action="open_screen bank">
+              <icon class="icon">gold_ingot</icon>
+              <text class="choice-label bank-label">Bank</text>
+            </button>
+            <button class="choice playtime" action="open_screen playtime">
+              <icon class="icon">clock</icon>
+              <text class="choice-label playtime-label">Playtime</text>
+            </button>
+          </row>
+          <row class="choice-row">
+            <button class="choice kills" action="open_screen kills">
+              <icon class="icon">iron_sword</icon>
+              <text class="choice-label kills-label">Kills</text>
+            </button>
+            <button class="choice deaths" action="open_screen deaths">
+              <icon class="icon">bone</icon>
+              <text class="choice-label deaths-label">Deaths</text>
+            </button>
+          </row>
+
+          <row class="back-row">
+            <button class="back" action="back">← BACK</button>
+          </row>
         </panel>
       </screen>
     css: |-
-      panel {
-        background: #17131f;
-        padding: 16px;
-        gap: 8px;
+      .leaderboard {
+        width: 390px;
+        height: 210px;
+        background: #252B30;
+        padding: 5px;
+        gap: 3px;
+        align-items: center;
+        justify-content: center;
       }
-      button {
-        background: #2a2240;
-        padding: 6px 12px;
+      .header {
+        background: #303940;
+        padding: 3px;
+        gap: 1px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
       }
+      .subtitle { color: #55CCAA; font-size: 0.5em; text-align: center; }
+      .title { color: #FFFFFF; font-size: 0.8em; text-align: center; }
+      .description { color: #AAB5B5; font-size: 0.5em; text-align: center; }
+      .choice-row { height: 34px; gap: 5px; }
+      .choice {
+        width: 185px;
+        height: 30px;
+        background: #353D43;
+        outline: 0.5px #707B82;
+        padding: 4px 8px;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        transition: all 3t ease-out;
+      }
+      .choice:hover { background: #46535B; transform: translateY(-1px); }
+      .icon { width: 9px; height: 9px; }
+      .choice-label { color: #FFFFFF; font-size: 0.65em; text-align: center; }
+      .clanwars-label { color: #FFD166; }
+      .money-label { color: #66E6A3; }
+      .bank-label { color: #FFC857; }
+      .playtime-label { color: #55CCEE; }
+      .kills-label { color: #FF5964; }
+      .deaths-label { color: #C0C9CE; }
+      .back-row {
+        width: 380px;
+        height: 15px;
+        justify-content: center;
+        align-items: center;
+      }
+      .back {
+        background: #287A59;
+        color: #FFFFFF;
+        outline: 0.5px #55CCAA;
+        width: 90px;
+        height: 11px;
+        font-size: 0.6em;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+      }
+      .back:hover { background: #35A875; color: #FFFFFF; }

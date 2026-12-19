@@ -268,6 +268,7 @@ public final class ScreenViewPlugin extends JavaPlugin implements CommandExecuto
             String css = section.getString("css", "");
             try {
                 ScreenMarkup markup = ScreenMarkup.parse(name, markupText, css);
+                bindScreenActions(markup);
                 markup.problems().forEach(problem -> getLogger().warning(problem));
                 loaded.put(name, markup);
             } catch (IllegalArgumentException exception) {
@@ -278,6 +279,21 @@ public final class ScreenViewPlugin extends JavaPlugin implements CommandExecuto
         }
         screenMarkups = Map.copyOf(loaded);
         return allLoaded;
+    }
+
+    private void bindScreenActions(ScreenMarkup markup) {
+        markup.action("open_screen", (event, args) -> {
+            if (args.isEmpty()) {
+                send(event.viewer(), "&cThis menu button has no target screen configured.");
+                return;
+            }
+            String target = findScreenName(args.get(0));
+            if (target == null || !screenMarkups.containsKey(target)) {
+                send(event.viewer(), "&cLeaderboard screen '&f" + args.get(0) + "&c' has not been configured yet.");
+                return;
+            }
+            openScreen(event.viewer(), target, false);
+        });
     }
 
     private List<String> getScreenNames() {
