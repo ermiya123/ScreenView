@@ -8,17 +8,17 @@ A lightweight inventory-screen plugin for **Paper/Folia 1.21.11**, with ExyliaLi
 - Paper or Folia 1.21.11
 - ExyliaLib installed in `plugins/` before ScreenView
 
-ExyliaLib is declared as a hard plugin dependency and a Gradle `compileOnly` dependency. It is **not** bundled into ScreenView. ScreenView uses Paper's inventory API for its screens and Folia's global region scheduler only for configured console commands.
+ExyliaLib is declared as a hard plugin dependency and a Maven `provided` dependency. It is **not** bundled into ScreenView. ScreenView uses Paper's inventory API for its screens and Folia's global region scheduler only for configured console commands.
 
 ## Build
 
-With Gradle installed, run:
+With **JDK 21** installed, run the Maven Wrapper from the project directory; Maven does not need to be installed separately:
 
-```sh
-gradle build
+```bat
+mvnw.cmd package
 ```
 
-The plugin jar is written to `build/libs/ScreenView-1.0.0.jar`.
+On Linux/macOS, run `./mvnw package`. The wrapper downloads Maven 3.9.11 on its first run. The plugin jar is written to `target/ScreenView-1.0.0.jar`.
 
 ## Configuration
 
