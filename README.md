@@ -50,17 +50,17 @@ screens:
       }
 ```
 
-The example above opens with either `/leaderboard` or `/screenview leaderboard`. `command` is optional; if omitted, the screen remains available through `/screenview <screen-id>`. Use a unique command label. Existing or duplicate commands are skipped and reported in the server log. Standard ExyliaLib markup tags, styles, and built-in actions are documented in [ExyliaLib's screen markup reference](https://github.com/DiGround-s/ExyliaLib/blob/main/docs/screens-markup.md).
+The example above opens with `/leaderboard` or `/screenview leaderboard`. `command` is optional; if omitted, use `/screenview <screen-id>`. Use a unique command label. Existing or duplicate commands are skipped and reported in the server log. Standard ExyliaLib markup tags, styles, and built-in actions are documented in [ExyliaLib's screen markup reference](https://github.com/DiGround-s/ExyliaLib/blob/main/docs/screens-markup.md).
 
 ## Commands and permissions
 
 | Command | Description | Permission |
 |---|---|---|
-| `/screenview <screen-id>` | Open a configured screen | That screen's permission, default `screenview.open.<screen-id>` |
-| `/<configured-command>` | Open the screen with that `command` value | The same permission as the screen |
+| `/screenview <screen-id> [player]` (alias `/screen`) | Open a screen for yourself; console/admin can target an online player | Screen permission for self; console/admin may target another player |
+| `/<configured-command> [player]` | Open the screen with that `command` value; console can pass an online player name | Same screen permission for self; console/admin may target another player |
 | `/screenview reload` | Reload markup/configuration and refresh screen commands | `screenview.admin` (default: operators) |
 
-Tab completion only lists screens the player has permission to open. Set `permission: ''` to make a screen public. Commands and permissions are refreshed by `/screenview reload`.
+For example, console can run `/screen leaderboard Notch` or `/leaderboard Notch`. Targeted console/admin opens intentionally bypass the target's screen permission; direct player opens remain permission-checked. Tab completion suggests accessible screen IDs and, for console/admin, online player names. Set `permission: ''` to make a screen public. Commands and permissions are refreshed by `/screenview reload`. If another plugin supplies a placeholder such as `%player_name%`, it must resolve it to an online player's name before dispatch; ScreenView matches exact online names.
 
 ## Folia and PlugMan
 

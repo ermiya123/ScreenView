@@ -1,5 +1,6 @@
 # Define one ExyliaLib full-screen interface per entry.
 # The key is the screen ID; command and permission are optional.
+# Console can open a screen for an online player with: /screen <id> <player-name>
 # Markup and CSS use ExyliaLib's ScreenMarkup syntax, not chest-inventory rows/items.
 screens:
   example:
