@@ -12,13 +12,13 @@ ExyliaLib is declared as a hard plugin dependency and a Gradle `compileOnly` dep
 
 ## Build
 
-With Gradle installed, run:
+You do not need to install Gradle separately. With **JDK 21** installed, run the wrapper from the project directory:
 
-```sh
-gradle build
+```bat
+gradlew.bat build
 ```
 
-The plugin jar is written to `build/libs/ScreenView-1.0.0.jar`.
+On Linux/macOS, run `./gradlew build`. The wrapper downloads the pinned Gradle version on its first run. The plugin jar is written to `build/libs/ScreenView-1.0.0.jar`.
 
 ## Configuration
 
